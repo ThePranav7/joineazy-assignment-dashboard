@@ -1,0 +1,3 @@
+import { Bell, Menu, Moon, Sun } from 'lucide-react';
+import { useApp } from '../context/AppContext';
+export default function Topbar({ onMenu }) { const { user, dark, setDark } = useApp(); return <header className="topbar"><button className="icon-button menu-button" onClick={onMenu} aria-label="Open menu"><Menu size={21}/></button><div className="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div><div className="top-actions"><button className="icon-button" onClick={() => setDark(!dark)} aria-label="Toggle dark mode">{dark ? <Sun size={18}/> : <Moon size={18}/>}</button><button className="icon-button notification" aria-label="Notifications"><Bell size={18}/><i/></button><div className="top-avatar" title={user.name}>{user.initials}</div></div></header>; }
